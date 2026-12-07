@@ -1,0 +1,57 @@
+       content.classList.add('open');
+        if (icon) icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    /**
+     * 3. 隱藏式 Iframe 表單提交處理與視覺回饋
+     */
+    (function initRsvpSubmission() {
+      const form = document.getElementById('rsvp-form');
+      const iframe = document.getElementById('hidden_rsvp_iframe');
+      const submitBtn = document.getElementById('submit-btn');
+      let isSubmitting = false;
+
+      if (!form || !iframe) return;
+
+      form.addEventListener('submit', function () {
+        isSubmitting = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '資料傳送中... <span class="font-serifEn uppercase text-sm tracking-widest ml-1">SENDING</span>';
+        }
+      });
+
+      iframe.addEventListener('load', function () {
+        if (isSubmitting) {
+          isSubmitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '確認送出回函 <span class="font-serifEn uppercase text-sm tracking-widest ml-1">SUBMIT</span>';
+          }
+          // 顯示成功彈窗
+          showSuccessModal();
+          // 重置表單
+          form.reset();
+        }
+      });
+    })();
+
+    function showSuccessModal() {
+      const modal = document.getElementById('success-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeSuccessModal() {
+      const modal = document.getElementById('success-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+  </script>
+</body>
+</html>
